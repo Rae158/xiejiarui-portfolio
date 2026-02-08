@@ -1,0 +1,2619 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人作品集</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #3a86ff;
+            --secondary-color: #8338ec;
+            --accent-color: #ff006e;
+            --dark-color: #2b2d42;
+            --light-color: #f8f9fa;
+            --gray-color: #6c757d;
+            --light-gray: #e9ecef;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 10px 20px rgba(0, 0, 0, 0.15);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: var(--light-color);
+            transition: background 0.3s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            transition: background 0.3s ease;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+            transition: background 0.3s ease;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .hero-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            box-shadow: var(--shadow-hover);
+        }
+
+        .navbar-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-link {
+            color: var(--dark-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Sections */
+        .section {
+            padding: 100px 0;
+            position: relative;
+            transition: background 0.3s ease;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 50px;
+            color: var(--dark-color);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: var(--shadow-hover);
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--gray-color);
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+        }
+
+        /* Experience Section */
+        .experience-timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .experience-timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: var(--light-gray);
+        }
+
+        .experience-item {
+            position: relative;
+            margin-bottom: 50px;
+            padding: 0 40px;
+        }
+
+        .experience-item:nth-child(odd) {
+            text-align: right;
+        }
+
+        .experience-item:nth-child(even) {
+            text-align: left;
+        }
+
+        .experience-item::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: var(--shadow);
+        }
+
+        .experience-content {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .experience-content:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .experience-date {
+            display: inline-block;
+            padding: 5px 15px;
+            background: rgba(58, 134, 255, 0.1);
+            color: var(--primary-color);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .experience-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+
+        .experience-company {
+            font-size: 1.1rem;
+            color: var(--gray-color);
+            margin-bottom: 10px;
+        }
+
+        .experience-description {
+            color: var(--gray-color);
+            line-height: 1.6;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .skill-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .skill-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+
+        .skill-level {
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        /* Portfolio Section */
+        .portfolio-filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            background: white;
+            border: 2px solid var(--light-gray);
+            border-radius: 50px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--dark-color);
+            position: relative;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .filter-btn .delete-tag {
+            margin-left: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .portfolio-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .portfolio-item-image {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .portfolio-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .portfolio-item:hover .portfolio-item-image img {
+            transform: scale(1.1);
+        }
+
+        .portfolio-item-content {
+            padding: 25px;
+        }
+
+        .portfolio-item-category {
+            display: inline-block;
+            padding: 5px 15px;
+            background: rgba(58, 134, 255, 0.1);
+            color: var(--primary-color);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .portfolio-item-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+
+        .portfolio-item-description {
+            color: var(--gray-color);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .portfolio-item-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .portfolio-item-tag {
+            padding: 3px 12px;
+            background: var(--light-gray);
+            color: var(--gray-color);
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+
+        .portfolio-item-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: var(--primary-color);
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .portfolio-item-link:hover {
+            transform: translateX(5px);
+        }
+
+        /* Contact Section */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-info h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+            color: var(--dark-color);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .contact-item-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(58, 134, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+
+        .contact-item-text h4 {
+            font-weight: 600;
+            color: var(--dark-color);
+            margin-bottom: 5px;
+        }
+
+        .contact-item-text p {
+            color: var(--gray-color);
+            margin: 0;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-form h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+            color: var(--dark-color);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid var(--light-gray);
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(58, 134, 255, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 50px 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .footer-column p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .social-link:hover {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 30px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 800px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: scale(0.9);
+            transition: var(--transition);
+        }
+
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray-color);
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            color: var(--accent-color);
+        }
+
+        .rich-text-editor {
+            border: 2px solid var(--light-gray);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .rich-text-toolbar {
+            background: var(--light-gray);
+            padding: 10px;
+            display: flex;
+            gap: 5px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .rich-text-toolbar button {
+            padding: 5px 10px;
+            background: white;
+            border: 1px solid var(--light-gray);
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+
+        .rich-text-toolbar button:hover {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .rich-text-content {
+            min-height: 150px;
+            padding: 15px;
+            outline: none;
+            overflow-y: auto;
+        }
+
+        .rich-text-content:focus {
+            background: rgba(58, 134, 255, 0.02);
+        }
+
+        .rich-text-content b,
+        .rich-text-content strong {
+            font-weight: bold;
+        }
+
+        .field-order-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .field-order-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            background: #f8f9fa;
+            border: 2px solid var(--light-gray);
+            border-radius: 10px;
+            cursor: move;
+            transition: var(--transition);
+        }
+
+        .field-order-item:hover {
+            border-color: var(--primary-color);
+            background: rgba(58, 134, 255, 0.05);
+        }
+
+        .field-order-item.dragging {
+            opacity: 0.5;
+            border-color: var(--primary-color);
+            background: rgba(58, 134, 255, 0.1);
+        }
+
+        .drag-handle {
+            color: var(--gray-color);
+            font-size: 1.2rem;
+            cursor: move;
+            user-select: none;
+        }
+
+        /* Portfolio Viewer */
+        .portfolio-viewer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 3000;
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .portfolio-viewer.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .portfolio-viewer-header {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .portfolio-viewer-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .portfolio-viewer-close:hover {
+            transform: rotate(90deg);
+        }
+
+        .portfolio-viewer-mode {
+            display: flex;
+            gap: 10px;
+        }
+
+        .mode-btn {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            color: white;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .mode-btn:hover,
+        .mode-btn.active {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .portfolio-viewer-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Single Image Mode */
+        .single-image-mode {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .single-image-mode img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+        }
+
+        .nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            font-size: 2rem;
+            padding: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            border-radius: 50%;
+        }
+
+        .nav-btn:hover {
+            background: var(--primary-color);
+        }
+
+        .nav-btn.prev {
+            left: 20px;
+        }
+
+        .nav-btn.next {
+            right: 20px;
+        }
+
+        /* Strip Mode */
+        .strip-mode {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            overflow-x: auto;
+            padding: 20px;
+            gap: 20px;
+        }
+
+        .strip-mode::-webkit-scrollbar {
+            height: 10px;
+        }
+
+        .strip-mode::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .strip-mode::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 5px;
+        }
+
+        .strip-mode img {
+            height: 80%;
+            object-fit: contain;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .portfolio-viewer-info {
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            text-align: center;
+        }
+
+        .portfolio-viewer-info h3 {
+            margin-bottom: 10px;
+        }
+
+        /* Settings Panel */
+        .settings-panel {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 380px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 20px rgba(0, 0, 0, 0.1);
+            z-index: 1500;
+            transition: var(--transition);
+            overflow-y: auto;
+        }
+
+        .settings-panel.open {
+            right: 0;
+        }
+
+        .settings-header {
+            padding: 30px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .settings-header h3 {
+            margin: 0;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .settings-content {
+            padding: 30px;
+        }
+
+        .settings-section {
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--light-gray);
+            padding-bottom: 20px;
+        }
+
+        .settings-section:last-child {
+            border-bottom: none;
+        }
+
+        .settings-section h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+        }
+
+        .setting-item {
+            margin-bottom: 20px;
+        }
+
+        .setting-item label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+
+        .setting-item input[type="range"] {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: var(--light-gray);
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .setting-item input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .setting-item input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+            box-shadow: 0 0 10px rgba(58, 134, 255, 0.5);
+        }
+
+        .setting-item input[type="file"] {
+            margin-top: 10px;
+        }
+
+        .setting-value {
+            display: inline-block;
+            margin-left: 10px;
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        .settings-toggle {
+            position: fixed;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            z-index: 1400;
+        }
+
+        .settings-toggle:hover {
+            background: var(--secondary-color);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        /* Login Modal */
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .login-form input {
+            padding: 15px;
+            border: 2px solid var(--light-gray);
+            border-radius: 10px;
+            font-size: 1rem;
+        }
+
+        .login-form input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        /* Tag Management */
+        .tag-input-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .tag-input-container input {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid var(--light-gray);
+            border-radius: 10px;
+        }
+
+        .tag-input-container button {
+            padding: 10px 20px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .tag-input-container button:hover {
+            background: var(--secondary-color);
+        }
+
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 15px;
+            background: var(--light-gray);
+            border-radius: 20px;
+        }
+
+        .tag-item .delete-tag {
+            cursor: pointer;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                order: 2;
+            }
+
+            .about-text {
+                order: 1;
+            }
+
+            .experience-timeline::before {
+                left: 20px;
+            }
+
+            .experience-item {
+                text-align: left !important;
+                padding-left: 50px;
+                padding-right: 0;
+            }
+
+            .experience-item::before {
+                left: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .section {
+                padding: 80px 0;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .modal-content {
+                padding: 30px;
+            }
+
+            .settings-panel {
+                width: 100%;
+                right: -100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="#" class="logo">Portfolio</a>
+            <ul class="nav-links">
+                <li><a href="#about" class="nav-link">关于我</a></li>
+                <li><a href="#experience" class="nav-link">实习经历</a></li>
+                <li><a href="#campus-experience" class="nav-link">校园经历</a></li>
+                <li><a href="#skills" class="nav-link">技能</a></li>
+                <li><a href="#portfolio" class="nav-link">作品</a></li>
+                <li><a href="#contact" class="nav-link">联系我</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="hero" :style="heroBackgroundStyle">
+        <div class="hero-content">
+            <h1 class="hero-title">{{ settings.heroTitle }}</h1>
+            <p class="hero-subtitle">{{ settings.heroSubtitle }}</p>
+            <a href="#portfolio" class="hero-cta">{{ settings.heroCtaText }}</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about-section" id="about" :style="aboutBackgroundStyle">
+        <div class="container">
+            <h2 class="section-title">关于我</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>{{ profile.name }}</h3>
+                    <p>{{ profile.title }}</p>
+                    <p>{{ profile.bio }}</p>
+                    <div class="personal-info">
+                        <template v-for="field in profileFieldsOrder" :key="field.key">
+                            <p v-if="field.key === 'awards' && profile[field.key]"><strong>{{ field.label }}：</strong></p>
+                            <ul v-if="field.key === 'awards' && profile[field.key]" style="margin-left: 20px;">
+                                <li v-for="(award, index) in profile[field.key].split('\n').filter(a => a.trim())" :key="index">{{ award }}</li>
+                            </ul>
+                            <p v-if="field.key !== 'awards'"><strong>{{ field.label }}：</strong>{{ profile[field.key] }}</p>
+                        </template>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img :src="profile.image || 'https://via.placeholder.com/600x800'" alt="个人头像">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="section experience-section" id="experience" :style="experienceBackgroundStyle">
+        <div class="container">
+            <h2 class="section-title">实习经历</h2>
+            <div class="experience-timeline" v-if="internshipExperiences.length > 0">
+                <div class="experience-item" v-for="item in internshipExperiences" :key="item.id">
+                    <div class="experience-content">
+                        <span class="experience-date">{{ item.date }}</span>
+                        <h3 class="experience-title">{{ item.title }}</h3>
+                        <p class="experience-company">{{ item.company }}</p>
+                        <p class="experience-description" v-html="item.description"></p>
+                    </div>
+                </div>
+            </div>
+            <p v-else style="text-align: center; color: #6c757d;">暂无实习经历</p>
+        </div>
+    </section>
+
+    <!-- Campus Experience Section -->
+    <section class="section campus-experience-section" id="campus-experience" :style="experienceBackgroundStyle">
+        <div class="container">
+            <h2 class="section-title">校园经历</h2>
+            <div class="experience-timeline" v-if="campusExperiences.length > 0">
+                <div class="experience-item" v-for="item in campusExperiences" :key="item.id">
+                    <div class="experience-content">
+                        <span class="experience-date">{{ item.date }}</span>
+                        <h3 class="experience-title">{{ item.title }}</h3>
+                        <p class="experience-company">{{ item.company }}</p>
+                        <p class="experience-description" v-html="item.description"></p>
+                    </div>
+                </div>
+            </div>
+            <p v-else style="text-align: center; color: #6c757d;">暂无校园经历</p>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section skills-section" id="skills" :style="skillsBackgroundStyle">
+        <div class="container">
+            <h2 class="section-title">我的技能</h2>
+            <div class="skills-grid">
+                <div class="skill-card" v-for="skill in personalSkills" :key="skill.id">
+                    <div class="skill-icon">{{ skill.icon }}</div>
+                    <h3 class="skill-name">{{ skill.name }}</h3>
+                    <p class="skill-level">熟练程度：{{ skill.level }}%</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="section portfolio-section" id="portfolio" :style="portfolioBackgroundStyle">
+        <div class="container">
+            <h2 class="section-title">{{ settings.portfolioSectionTitle }}</h2>
+            <div class="portfolio-filters">
+                <button class="filter-btn" :class="{ active: currentFilter === 'all' }" @click="currentFilter = 'all'">全部</button>
+                <button class="filter-btn" v-for="tag in allTags" :key="tag" :class="{ active: currentFilter === tag }" @click="currentFilter = tag">
+                    {{ tag }}
+                    <span class="delete-tag" @click.stop="deleteTag(tag)">×</span>
+                </button>
+            </div>
+            <div class="portfolio-grid">
+                <div class="portfolio-item" v-for="item in filteredPortfolios" :key="item.id">
+                    <div class="portfolio-item-image">
+                        <img :src="item.images[0] || 'https://via.placeholder.com/600x400'" alt="作品图片">
+                    </div>
+                    <div class="portfolio-item-content">
+                        <span class="portfolio-item-category">{{ item.category }}</span>
+                        <h3 class="portfolio-item-title">{{ item.title }}</h3>
+                        <p class="portfolio-item-description" v-html="item.description"></p>
+                        <div class="portfolio-item-tags">
+                            <span class="portfolio-item-tag" v-for="tag in item.tags" :key="tag">{{ tag }}</span>
+                        </div>
+                        <a href="#" class="portfolio-item-link" @click.prevent="openPortfolioViewer(item)">查看详情</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact" :style="contactBackgroundStyle">
+        <div class="container">
+            <h2 class="section-title">联系我</h2>
+            <div class="contact-content">
+                <div class="contact-info" style="grid-column: 1 / -1;">
+                    <h3>联系方式</h3>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">📧</div>
+                        <div class="contact-item-text">
+                            <h4>邮箱</h4>
+                            <p>{{ profile.email }}</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">📱</div>
+                        <div class="contact-item-text">
+                            <h4>电话</h4>
+                            <p>{{ profile.phone }}</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">📍</div>
+                        <div class="contact-item-text">
+                            <h4>地址</h4>
+                            <p>{{ profile.location }}</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">💬</div>
+                        <div class="contact-item-text">
+                            <h4>微信</h4>
+                            <p>{{ profile.wechat }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>关于我</h3>
+                    <p>{{ profile.bio }}</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">🔗</a>
+                        <a href="#" class="social-link">📱</a>
+                        <a href="#" class="social-link">📧</a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>快速链接</h3>
+                    <ul style="list-style: none; padding: 0;">
+                        <li><a href="#about" style="color: rgba(255,255,255,0.7); text-decoration: none; line-height: 2;">关于我</a></li>
+                        <li><a href="#experience" style="color: rgba(255,255,255,0.7); text-decoration: none; line-height: 2;">经历</a></li>
+                        <li><a href="#skills" style="color: rgba(255,255,255,0.7); text-decoration: none; line-height: 2;">技能</a></li>
+                        <li><a href="#portfolio" style="color: rgba(255,255,255,0.7); text-decoration: none; line-height: 2;">作品</a></li>
+                        <li><a href="#contact" style="color: rgba(255,255,255,0.7); text-decoration: none; line-height: 2;">联系我</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>联系我</h3>
+                    <p>邮箱：{{ profile.email }}</p>
+                    <p>电话：{{ profile.phone }}</p>
+                    <p>地址：{{ profile.location }}</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; {{ new Date().getFullYear() }} {{ profile.name }}. 保留所有权利。</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Portfolio Viewer -->
+    <div class="portfolio-viewer" :class="{ active: showPortfolioViewer }">
+        <div class="portfolio-viewer-header">
+            <div class="portfolio-viewer-mode">
+                <button class="mode-btn" :class="{ active: viewerMode === 'single' }" @click="viewerMode = 'single'">单张浏览</button>
+                <button class="mode-btn" :class="{ active: viewerMode === 'strip' }" @click="viewerMode = 'strip'">长条浏览</button>
+            </div>
+            <button class="portfolio-viewer-close" @click="closePortfolioViewer">&times;</button>
+        </div>
+        <div class="portfolio-viewer-content">
+            <div class="single-image-mode" v-if="viewerMode === 'single' && selectedPortfolio.images && selectedPortfolio.images.length > 0">
+                <button class="nav-btn prev" @click="prevImage" v-if="currentImageIndex > 0">❮</button>
+                <img :src="selectedPortfolio.images[currentImageIndex]" alt="作品图片">
+                <button class="nav-btn next" @click="nextImage" v-if="currentImageIndex < selectedPortfolio.images.length - 1">❯</button>
+            </div>
+            <div class="strip-mode" v-if="viewerMode === 'strip' && selectedPortfolio.images && selectedPortfolio.images.length > 0">
+                <img v-for="(image, index) in selectedPortfolio.images" :key="index" :src="image" alt="作品图片">
+            </div>
+        </div>
+        <div class="portfolio-viewer-info" v-if="selectedPortfolio.title">
+            <h3>{{ selectedPortfolio.title }}</h3>
+            <p>{{ selectedPortfolio.description }}</p>
+            <div class="portfolio-item-tags" style="justify-content: center; margin-top: 10px;">
+                <span class="portfolio-item-tag" v-for="tag in selectedPortfolio.tags" :key="tag">{{ tag }}</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" :class="{ active: showLoginModal }" @click.self="closeLoginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">管理员登录</h3>
+                <button class="modal-close" @click="closeLoginModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form class="login-form" @submit.prevent="handleLogin">
+                    <input type="text" v-model="loginForm.username" placeholder="用户名" required>
+                    <input type="password" v-model="loginForm.password" placeholder="密码" required>
+                    <button type="submit" class="submit-btn">登录</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Portfolio Modal -->
+    <div class="modal" :class="{ active: showPortfolioModal }" @click.self="closePortfolioModal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header">
+                <h3 class="modal-title">{{ portfolioModalMode === 'add' ? '添加作品' : '编辑作品' }}</h3>
+                <button class="modal-close" @click="closePortfolioModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form @submit.prevent="savePortfolio">
+                    <div class="form-group">
+                        <label>作品标题</label>
+                        <input type="text" v-model="portfolioForm.title" required>
+                    </div>
+                    <div class="form-group">
+                        <label>作品分类</label>
+                        <input type="text" v-model="portfolioForm.category" required>
+                    </div>
+                    <div class="form-group">
+                        <label>作品描述</label>
+                        <div class="rich-text-editor">
+                            <div class="rich-text-toolbar">
+                                <button type="button" @click="formatText('portfolio', 'bold')"><b>B</b></button>
+                                <button type="button" @click="formatText('portfolio', 'italic')"><i>I</i></button>
+                                <button type="button" @click="formatText('portfolio', 'underline')"><u>U</u></button>
+                            </div>
+                            <div class="rich-text-content" 
+                                 contenteditable="true" 
+                                 v-html="portfolioForm.description" 
+                                 @input="portfolioForm.description = $event.target.innerHTML"
+                                 ref="portfolioDescriptionEditor"></div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>作品图片（可多选）</label>
+                        <input type="file" accept="image/*" multiple @change="handlePortfolioImageUpload">
+                        <div v-if="portfolioForm.images.length > 0" style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px;">
+                            <div v-for="(img, idx) in portfolioForm.images" :key="idx" style="position: relative; width: 100px; height: 100px;">
+                                <img :src="img" style="width: 100%; height: 100%; object-fit: cover; border-radius: 5px;">
+                                <button 
+                                    type="button" 
+                                    @click="removePortfolioImage(idx)"
+                                    style="position: absolute; top: 5px; right: 5px; background: rgba(255, 0, 110, 0.9); color: white; border: none; border-radius: 50%; width: 25px; height: 25px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 14px; transition: all 0.3s ease;"
+                                    onmouseover="this.style.background='rgba(255, 0, 110, 1)'"
+                                    onmouseout="this.style.background='rgba(255, 0, 110, 0.9)'"
+                                >×</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>标签（用逗号分隔）</label>
+                        <input type="text" v-model="portfolioForm.tagsString" placeholder="例如：UI, 移动应用, 健康">
+                    </div>
+                    <button type="submit" class="submit-btn">{{ portfolioModalMode === 'add' ? '添加作品' : '保存修改' }}</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Experience Modal -->
+    <div class="modal" :class="{ active: showExperienceModal }" @click.self="closeExperienceModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">{{ experienceModalMode === 'add' ? '添加经历' : '编辑经历' }}</h3>
+                <button class="modal-close" @click="closeExperienceModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form @submit.prevent="saveExperience">
+                    <div class="form-group">
+                        <label>经历类型</label>
+                        <select v-model="experienceForm.type" required>
+                            <option value="internship">实习经历</option>
+                            <option value="campus">校园经历</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>职位/角色</label>
+                        <input type="text" v-model="experienceForm.title" required>
+                    </div>
+                    <div class="form-group">
+                        <label>公司/组织</label>
+                        <input type="text" v-model="experienceForm.company" required>
+                    </div>
+                    <div class="form-group">
+                        <label>时间</label>
+                        <input type="text" v-model="experienceForm.date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>描述</label>
+                        <div class="rich-text-editor">
+                            <div class="rich-text-toolbar">
+                                <button type="button" @click="formatText('experience', 'bold')"><b>B</b></button>
+                                <button type="button" @click="formatText('experience', 'italic')"><i>I</i></button>
+                                <button type="button" @click="formatText('experience', 'underline')"><u>U</u></button>
+                            </div>
+                            <div class="rich-text-content" 
+                                 contenteditable="true" 
+                                 v-html="experienceForm.description" 
+                                 @input="experienceForm.description = $event.target.innerHTML"
+                                 ref="experienceDescriptionEditor"></div>
+                        </div>
+                    </div>
+                    <button type="submit" class="submit-btn">{{ experienceModalMode === 'add' ? '添加经历' : '保存修改' }}</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Skill Modal -->
+    <div class="modal" :class="{ active: showSkillModal }" @click.self="closeSkillModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">{{ skillModalMode === 'add' ? '添加技能' : '编辑技能' }}</h3>
+                <button class="modal-close" @click="closeSkillModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form @submit.prevent="saveSkill">
+                    <div class="form-group">
+                        <label>技能名称</label>
+                        <input type="text" v-model="skillForm.name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>熟练程度 (0-100)</label>
+                        <input type="number" v-model="skillForm.level" min="0" max="100" required>
+                    </div>
+                    <div class="form-group">
+                        <label>图标（emoji）</label>
+                        <input type="text" v-model="skillForm.icon" placeholder="例如：🎨">
+                    </div>
+                    <button type="submit" class="submit-btn">{{ skillModalMode === 'add' ? '添加技能' : '保存修改' }}</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Panel -->
+    <div class="settings-panel" :class="{ open: showSettingsPanel && isAdmin }">
+        <div class="settings-header">
+            <h3>网站设置</h3>
+            <button class="modal-close" @click="toggleSettingsPanel">&times;</button>
+        </div>
+        <div class="settings-content">
+            <div class="settings-section">
+                <h4>主页设置</h4>
+                <div class="setting-item">
+                    <label>主标题</label>
+                    <input type="text" v-model="settings.heroTitle">
+                </div>
+                <div class="setting-item">
+                    <label>副标题</label>
+                    <input type="text" v-model="settings.heroSubtitle">
+                </div>
+                <div class="setting-item">
+                    <label>按钮文字</label>
+                    <input type="text" v-model="settings.heroCtaText">
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h4>背景设置</h4>
+                <div class="setting-item">
+                    <label>主页背景</label>
+                    <input type="file" accept="image/*,video/*" @change="handleBackgroundUpload('hero')">
+                    <img v-if="settings.heroBackground" :src="settings.heroBackground" alt="背景图片" style="max-width: 100%; max-height: 150px; margin-top: 10px; border-radius: 10px;">
+                </div>
+                <div class="setting-item">
+                    <label>主页背景透明度 <span class="setting-value">{{ settings.heroBackgroundOpacity }}%</span></label>
+                    <input type="range" v-model="settings.heroBackgroundOpacity" min="0" max="100" @input="updateBackgroundStyles">
+                </div>
+                <div class="setting-item">
+                    <label>关于我背景</label>
+                    <input type="file" accept="image/*,video/*" @change="handleBackgroundUpload('about')">
+                    <img v-if="settings.aboutBackground" :src="settings.aboutBackground" alt="背景图片" style="max-width: 100%; max-height: 150px; margin-top: 10px; border-radius: 10px;">
+                </div>
+                <div class="setting-item">
+                    <label>关于我背景透明度 <span class="setting-value">{{ settings.aboutBackgroundOpacity }}%</span></label>
+                    <input type="range" v-model="settings.aboutBackgroundOpacity" min="0" max="100" @input="updateBackgroundStyles">
+                </div>
+                <div class="setting-item">
+                    <label>经历背景</label>
+                    <input type="file" accept="image/*,video/*" @change="handleBackgroundUpload('experience')">
+                    <img v-if="settings.experienceBackground" :src="settings.experienceBackground" alt="背景图片" style="max-width: 100%; max-height: 150px; margin-top: 10px; border-radius: 10px;">
+                </div>
+                <div class="setting-item">
+                    <label>经历背景透明度 <span class="setting-value">{{ settings.experienceBackgroundOpacity }}%</span></label>
+                    <input type="range" v-model="settings.experienceBackgroundOpacity" min="0" max="100" @input="updateBackgroundStyles">
+                </div>
+                <div class="setting-item">
+                    <label>技能背景</label>
+                    <input type="file" accept="image/*,video/*" @change="handleBackgroundUpload('skills')">
+                    <img v-if="settings.skillsBackground" :src="settings.skillsBackground" alt="背景图片" style="max-width: 100%; max-height: 150px; margin-top: 10px; border-radius: 10px;">
+                </div>
+                <div class="setting-item">
+                    <label>技能背景透明度 <span class="setting-value">{{ settings.skillsBackgroundOpacity }}%</span></label>
+                    <input type="range" v-model="settings.skillsBackgroundOpacity" min="0" max="100" @input="updateBackgroundStyles">
+                </div>
+                <div class="setting-item">
+                    <label>作品背景</label>
+                    <input type="file" accept="image/*,video/*" @change="handleBackgroundUpload('portfolio')">
+                    <img v-if="settings.portfolioBackground" :src="settings.portfolioBackground" alt="背景图片" style="max-width: 100%; max-height: 150px; margin-top: 10px; border-radius: 10px;">
+                </div>
+                <div class="setting-item">
+                    <label>作品背景透明度 <span class="setting-value">{{ settings.portfolioBackgroundOpacity }}%</span></label>
+                    <input type="range" v-model="settings.portfolioBackgroundOpacity" min="0" max="100" @input="updateBackgroundStyles">
+                </div>
+                <div class="setting-item">
+                    <label>联系我背景</label>
+                    <input type="file" accept="image/*,video/*" @change="handleBackgroundUpload('contact')">
+                    <img v-if="settings.contactBackground" :src="settings.contactBackground" alt="背景图片" style="max-width: 100%; max-height: 150px; margin-top: 10px; border-radius: 10px;">
+                </div>
+                <div class="setting-item">
+                    <label>联系我背景透明度 <span class="setting-value">{{ settings.contactBackgroundOpacity }}%</span></label>
+                    <input type="range" v-model="settings.contactBackgroundOpacity" min="0" max="100" @input="updateBackgroundStyles">
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h4>个人信息</h4>
+                <div class="setting-item">
+                    <label>姓名</label>
+                    <input type="text" v-model="profile.name">
+                </div>
+                <div class="setting-item">
+                    <label>职位</label>
+                    <input type="text" v-model="profile.title">
+                </div>
+                <div class="setting-item">
+                    <label>简介</label>
+                    <textarea v-model="profile.bio" rows="4"></textarea>
+                </div>
+                <div class="setting-item">
+                    <label>头像</label>
+                    <input type="file" accept="image/*" @change="handleProfileImageUpload">
+                    <img v-if="profile.image" :src="profile.image" alt="头像" style="max-width: 100px; max-height: 100px; margin-top: 10px; border-radius: 50%;">
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h4>个人信息字段顺序</h4>
+                <p style="color: #6c757d; font-size: 0.9rem; margin-bottom: 15px;">拖拽调整字段在页面中的显示顺序</p>
+                <div class="field-order-list">
+                    <div 
+                        v-for="(field, index) in profileFieldsOrder" 
+                        :key="field.key" 
+                        class="field-order-item"
+                        draggable="true"
+                        @dragstart="handleDragStart(index)"
+                        @dragover="handleDragOver(index)"
+                        @drop="handleDrop(index)"
+                        @dragend="handleDragEnd"
+                    >
+                        <span class="drag-handle">⋮⋮</span>
+                        <span>{{ field.label }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h4>个人信息详情</h4>
+                <div class="setting-item">
+                    <label>邮箱</label>
+                    <input type="text" v-model="profile.email">
+                </div>
+                <div class="setting-item">
+                    <label>电话</label>
+                    <input type="text" v-model="profile.phone">
+                </div>
+                <div class="setting-item">
+                    <label>所在地</label>
+                    <input type="text" v-model="profile.location">
+                </div>
+                <div class="setting-item">
+                    <label>院校</label>
+                    <input type="text" v-model="profile.school">
+                </div>
+                <div class="setting-item">
+                    <label>专业</label>
+                    <input type="text" v-model="profile.major">
+                </div>
+                <div class="setting-item">
+                    <label>奖项（每行一个）</label>
+                    <textarea v-model="profile.awards" rows="3" placeholder="每行一个奖项"></textarea>
+                </div>
+                <div class="setting-item">
+                    <label>微信号</label>
+                    <input type="text" v-model="profile.wechat">
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h4>实习经历管理</h4>
+                <button class="submit-btn" style="margin-bottom: 20px;" @click="openAddExperienceModal('internship')">添加实习经历</button>
+                <div v-for="(item, index) in internshipExperiences" :key="item.id" style="background: #f8f9fa; padding: 15px; border-radius: 10px; margin-bottom: 10px;">
+                    <h5>{{ item.title }}</h5>
+                    <p>{{ item.company }}</p>
+                    <p>{{ item.date }}</p>
+                    <button class="filter-btn" style="margin-right: 10px;" @click="editExperience(item.id)">编辑</button>
+                    <button class="filter-btn" style="background: #ff006e; color: white; border-color: #ff006e;" @click="deleteExperience(item.id)">删除</button>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h4>校园经历管理</h4>
+                <button class="submit-btn" style="margin-bottom: 20px;" @click="openAddExperienceModal('campus')">添加校园经历</button>
+                <div v-for="(item, index) in campusExperiences" :key="item.id" style="background: #f8f9fa; padding: 15px; border-radius: 10px; margin-bottom: 10px;">
+                    <h5>{{ item.title }}</h5>
+                    <p>{{ item.company }}</p>
+                    <p>{{ item.date }}</p>
+                    <button class="filter-btn" style="margin-right: 10px;" @click="editExperience(item.id)">编辑</button>
+                    <button class="filter-btn" style="background: #ff006e; color: white; border-color: #ff006e;" @click="deleteExperience(item.id)">删除</button>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h4>技能管理</h4>
+                <button class="submit-btn" style="margin-bottom: 20px;" @click="openAddSkillModal">添加技能</button>
+                <div v-for="(skill, index) in personalSkills" :key="skill.id" style="background: #f8f9fa; padding: 15px; border-radius: 10px; margin-bottom: 10px;">
+                    <h5>{{ skill.name }}</h5>
+                    <p>熟练程度：{{ skill.level }}%</p>
+                    <button class="filter-btn" style="margin-right: 10px;" @click="editSkill(skill.id)">编辑</button>
+                    <button class="filter-btn" style="background: #ff006e; color: white; border-color: #ff006e;" @click="deleteSkill(skill.id)">删除</button>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h4>作品管理</h4>
+                <button class="submit-btn" style="margin-bottom: 20px;" @click="openAddPortfolioModal">添加作品</button>
+                <div v-for="(item, index) in portfolios" :key="item.id" style="background: #f8f9fa; padding: 15px; border-radius: 10px; margin-bottom: 10px;">
+                    <h5>{{ item.title }}</h5>
+                    <p>{{ item.category }}</p>
+                    <button class="filter-btn" style="margin-right: 10px;" @click="editPortfolio(item.id)">编辑</button>
+                    <button class="filter-btn" style="background: #ff006e; color: white; border-color: #ff006e;" @click="deletePortfolio(item.id)">删除</button>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h4>标签管理</h4>
+                <div class="tag-input-container">
+                    <input type="text" v-model="newTag" placeholder="输入新标签" @keyup.enter="addTag">
+                    <button @click="addTag">添加标签</button>
+                </div>
+                <div class="tag-list">
+                    <div class="tag-item" v-for="tag in customTags" :key="tag">
+                        {{ tag }}
+                        <span class="delete-tag" @click="deleteCustomTag(tag)">×</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h4>板块名称设置</h4>
+                <div class="setting-item">
+                    <label>经历板块名称</label>
+                    <input type="text" v-model="settings.experienceSectionTitle">
+                </div>
+                <div class="setting-item">
+                    <label>作品板块名称</label>
+                    <input type="text" v-model="settings.portfolioSectionTitle">
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h4>退出登录</h4>
+                <button class="submit-btn" style="background: #ff006e;" @click="logout">退出登录</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Toggle -->
+    <button class="settings-toggle" @click="toggleSettingsPanel">⚙️</button>
+
+    <script>
+        const { createApp, ref, computed, onMounted, watch } = Vue;
+
+        createApp({
+            setup() {
+                const portfolioDescriptionEditor = ref(null);
+                const experienceDescriptionEditor = ref(null);
+                const showSettingsPanel = ref(false);
+                const showLoginModal = ref(false);
+                const showPortfolioViewer = ref(false);
+                const showPortfolioModal = ref(false);
+                const showExperienceModal = ref(false);
+                const showSkillModal = ref(false);
+                const selectedPortfolio = ref({});
+                const currentFilter = ref('all');
+                const viewerMode = ref('single');
+                const currentImageIndex = ref(0);
+                const isAdmin = ref(false);
+                const form = ref({ name: '', email: '', message: '' });
+                const loginForm = ref({ username: '', password: '' });
+                const newTag = ref('');
+                const portfolioModalMode = ref('add');
+                const experienceModalMode = ref('add');
+                const skillModalMode = ref('add');
+                const portfolioForm = ref({
+                    id: null,
+                    title: '',
+                    category: '',
+                    description: '',
+                    images: [],
+                    tags: [],
+                    tagsString: ''
+                });
+                const experienceForm = ref({
+                    id: null,
+                    type: 'internship',
+                    title: '',
+                    company: '',
+                    date: '',
+                    description: ''
+                });
+                const skillForm = ref({
+                    id: null,
+                    name: '',
+                    level: 80,
+                    icon: ''
+                });
+
+                const profile = ref({
+                    name: '张三',
+                    title: 'UI/UX 设计师',
+                    bio: '我是一名充满激情的 UI/UX 设计师，专注于创建美观且用户友好的数字体验。拥有 3 年的设计经验，擅长使用 Figma、Sketch 等设计工具，并且对前端开发有一定的了解。我相信好的设计应该既美观又实用，能够解决实际问题并提供出色的用户体验。',
+                    email: 'zhangsan@example.com',
+                    phone: '13800138000',
+                    location: '北京市',
+                    school: '某某大学',
+                    major: '计算机科学与技术',
+                    awards: '2023年优秀设计师奖\n2022年最佳用户体验奖',
+                    wechat: 'zhangsan_wx',
+                    image: 'https://via.placeholder.com/600x800'
+                });
+
+                const profileFieldsOrder = ref([
+                    { key: 'email', label: '邮箱' },
+                    { key: 'phone', label: '电话' },
+                    { key: 'location', label: '所在地' },
+                    { key: 'school', label: '院校' },
+                    { key: 'major', label: '专业' },
+                    { key: 'wechat', label: '微信号' },
+                    { key: 'awards', label: '奖项' }
+                ]);
+
+                const experiences = ref([
+                    {
+                        id: 1,
+                        type: 'internship',
+                        title: 'UI/UX 设计师',
+                        company: '某科技公司',
+                        date: '2021.06 - 至今',
+                        description: '负责公司产品的用户界面设计和用户体验优化，主导了多个重要项目的设计工作。'
+                    },
+                    {
+                        id: 2,
+                        type: 'internship',
+                        title: '前端开发实习生',
+                        company: '某互联网公司',
+                        date: '2020.07 - 2021.05',
+                        description: '参与公司官网和移动应用的前端开发工作，使用 Vue.js 和 React 技术栈。'
+                    },
+                    {
+                        id: 3,
+                        type: 'campus',
+                        title: '学生会技术部部长',
+                        company: '某某大学',
+                        date: '2018.09 - 2020.06',
+                        description: '负责学生会技术相关工作，组织技术培训和活动，协助维护学校网站。'
+                    }
+                ]);
+
+                const personalSkills = ref([
+                    { id: 1, name: 'UI 设计', level: 90, icon: '🎨' },
+                    { id: 2, name: 'UX 设计', level: 85, icon: '👤' },
+                    { id: 3, name: 'Figma', level: 95, icon: '🎯' },
+                    { id: 4, name: 'Sketch', level: 80, icon: '✏️' },
+                    { id: 5, name: 'HTML/CSS', level: 75, icon: '💻' },
+                    { id: 6, name: 'JavaScript', level: 65, icon: '⚡' }
+                ]);
+
+                const portfolios = ref([
+                    {
+                        id: 1,
+                        category: 'UI 设计',
+                        title: '移动应用界面设计',
+                        description: '为一款健康追踪应用设计的用户界面，注重简洁性和用户体验。包含登录页、仪表盘、统计页等多个界面。',
+                        images: ['https://via.placeholder.com/600x400', 'https://via.placeholder.com/600x400'],
+                        tags: ['UI', '移动应用', '健康']
+                    },
+                    {
+                        id: 2,
+                        category: '网站设计',
+                        title: '企业官网重设计',
+                        description: '为一家科技公司重新设计的官方网站，提升品牌形象和用户体验。采用现代、简洁的设计风格。',
+                        images: ['https://via.placeholder.com/600x400', 'https://via.placeholder.com/600x400', 'https://via.placeholder.com/600x400'],
+                        tags: ['网站设计', '企业官网', '响应式']
+                    },
+                    {
+                        id: 3,
+                        category: 'UX 设计',
+                        title: '电商应用用户体验优化',
+                        description: '对一款电商应用进行用户体验优化，通过用户研究和数据分析，改进了购物流程和界面设计。',
+                        images: ['https://via.placeholder.com/600x400', 'https://via.placeholder.com/600x400'],
+                        tags: ['UX', '电商', '用户研究']
+                    }
+                ]);
+
+                const customTags = ref(['UI', 'UX', '移动应用', '网站设计', '电商', '健康']);
+
+                const settings = ref({
+                    heroTitle: '创意设计师',
+                    heroSubtitle: '专注于 UI/UX 设计与前端开发',
+                    heroCtaText: '查看我的作品',
+                    experienceSectionTitle: '经历',
+                    portfolioSectionTitle: '我的作品',
+                    heroBackground: null,
+                    heroBackgroundOpacity: 100,
+                    aboutBackground: null,
+                    aboutBackgroundOpacity: 100,
+                    experienceBackground: null,
+                    experienceBackgroundOpacity: 100,
+                    skillsBackground: null,
+                    skillsBackgroundOpacity: 100,
+                    portfolioBackground: null,
+                    portfolioBackgroundOpacity: 100,
+                    contactBackground: null,
+                    contactBackgroundOpacity: 100
+                });
+
+                const allTags = computed(() => {
+                    return customTags.value;
+                });
+
+                const internshipExperiences = computed(() => {
+                    return experiences.value.filter(e => e.type === 'internship');
+                });
+
+                const campusExperiences = computed(() => {
+                    return experiences.value.filter(e => e.type === 'campus');
+                });
+
+                const filteredPortfolios = computed(() => {
+                    if (currentFilter.value === 'all') {
+                        return portfolios.value;
+                    } else {
+                        return portfolios.value.filter(item => item.tags.includes(currentFilter.value));
+                    }
+                });
+
+                const heroBackgroundStyle = computed(() => {
+                    if (settings.value.heroBackground) {
+                        const opacity = settings.value.heroBackgroundOpacity / 100;
+                        return {
+                            background: `linear-gradient(rgba(0, 0, 0, ${1 - opacity * 0.5}), rgba(0, 0, 0, ${1 - opacity * 0.5})), url(${settings.value.heroBackground})`,
+                            backgroundSize: 'cover',
+                            backgroundPosition: 'center',
+                            backgroundRepeat: 'no-repeat'
+                        };
+                    }
+                    return {
+                        background: 'linear-gradient(135deg, #3a86ff, #8338ec)'
+                    };
+                });
+
+                const aboutBackgroundStyle = computed(() => {
+                    if (settings.value.aboutBackground) {
+                        const opacity = settings.value.aboutBackgroundOpacity / 100;
+                        return {
+                            background: `linear-gradient(rgba(255, 255, 255, ${opacity}), rgba(255, 255, 255, ${opacity})), url(${settings.value.aboutBackground})`,
+                            backgroundSize: 'cover',
+                            backgroundPosition: 'center',
+                            backgroundRepeat: 'no-repeat'
+                        };
+                    }
+                    return {};
+                });
+
+                const experienceBackgroundStyle = computed(() => {
+                    if (settings.value.experienceBackground) {
+                        const opacity = settings.value.experienceBackgroundOpacity / 100;
+                        return {
+                            background: `linear-gradient(rgba(255, 255, 255, ${opacity}), rgba(255, 255, 255, ${opacity})), url(${settings.value.experienceBackground})`,
+                            backgroundSize: 'cover',
+                            backgroundPosition: 'center',
+                            backgroundRepeat: 'no-repeat'
+                        };
+                    }
+                    return {};
+                });
+
+                const skillsBackgroundStyle = computed(() => {
+                    if (settings.value.skillsBackground) {
+                        const opacity = settings.value.skillsBackgroundOpacity / 100;
+                        return {
+                            background: `linear-gradient(rgba(255, 255, 255, ${opacity}), rgba(255, 255, 255, ${opacity})), url(${settings.value.skillsBackground})`,
+                            backgroundSize: 'cover',
+                            backgroundPosition: 'center',
+                            backgroundRepeat: 'no-repeat'
+                        };
+                    }
+                    return {};
+                });
+
+                const portfolioBackgroundStyle = computed(() => {
+                    if (settings.value.portfolioBackground) {
+                        const opacity = settings.value.portfolioBackgroundOpacity / 100;
+                        return {
+                            background: `linear-gradient(rgba(255, 255, 255, ${opacity}), rgba(255, 255, 255, ${opacity})), url(${settings.value.portfolioBackground})`,
+                            backgroundSize: 'cover',
+                            backgroundPosition: 'center',
+                            backgroundRepeat: 'no-repeat'
+                        };
+                    }
+                    return {};
+                });
+
+                const contactBackgroundStyle = computed(() => {
+                    if (settings.value.contactBackground) {
+                        const opacity = settings.value.contactBackgroundOpacity / 100;
+                        return {
+                            background: `linear-gradient(rgba(255, 255, 255, ${opacity}), rgba(255, 255, 255, ${opacity})), url(${settings.value.contactBackground})`,
+                            backgroundSize: 'cover',
+                            backgroundPosition: 'center',
+                            backgroundRepeat: 'no-repeat'
+                        };
+                    }
+                    return {};
+                });
+
+                const toggleSettingsPanel = () => {
+                    if (isAdmin.value) {
+                        showSettingsPanel.value = !showSettingsPanel.value;
+                    } else {
+                        showLoginModal.value = true;
+                    }
+                };
+
+                const openLoginModal = () => {
+                    showLoginModal.value = true;
+                };
+
+                const closeLoginModal = () => {
+                    showLoginModal.value = false;
+                    loginForm.value = { username: '', password: '' };
+                };
+
+                const handleLogin = () => {
+                    if (loginForm.value.username === 'admin' && loginForm.value.password === 'admin123') {
+                        isAdmin.value = true;
+                        showLoginModal.value = false;
+                        showSettingsPanel.value = true;
+                        loginForm.value = { username: '', password: '' };
+                        alert('登录成功！');
+                    } else {
+                        alert('用户名或密码错误！');
+                    }
+                };
+
+                const logout = () => {
+                    isAdmin.value = false;
+                    showSettingsPanel.value = false;
+                    alert('已退出登录');
+                };
+
+                const openPortfolioViewer = (item) => {
+                    selectedPortfolio.value = item;
+                    currentImageIndex.value = 0;
+                    viewerMode.value = 'single';
+                    showPortfolioViewer.value = true;
+                };
+
+                const closePortfolioViewer = () => {
+                    showPortfolioViewer.value = false;
+                    selectedPortfolio.value = {};
+                    currentImageIndex.value = 0;
+                };
+
+                const prevImage = () => {
+                    if (currentImageIndex.value > 0) {
+                        currentImageIndex.value--;
+                    }
+                };
+
+                const nextImage = () => {
+                    if (currentImageIndex.value < selectedPortfolio.value.images.length - 1) {
+                        currentImageIndex.value++;
+                    }
+                };
+
+                const handleBackgroundUpload = (section) => {
+                    const input = event.target;
+                    if (input.files && input.files[0]) {
+                        const reader = new FileReader();
+                        reader.onload = (e) => {
+                            settings.value[`${section}Background`] = e.target.result;
+                        };
+                        reader.readAsDataURL(input.files[0]);
+                    }
+                };
+
+                const handleProfileImageUpload = () => {
+                    const input = event.target;
+                    if (input.files && input.files[0]) {
+                        const reader = new FileReader();
+                        reader.onload = (e) => {
+                            profile.value.image = e.target.result;
+                        };
+                        reader.readAsDataURL(input.files[0]);
+                    }
+                };
+
+                const handlePortfolioImageUpload = () => {
+                    const input = event.target;
+                    if (input.files && input.files.length > 0) {
+                        const files = Array.from(input.files);
+                        files.forEach(file => {
+                            const reader = new FileReader();
+                            reader.onload = (e) => {
+                                portfolioForm.value.images.push(e.target.result);
+                            };
+                            reader.readAsDataURL(file);
+                        });
+                    }
+                };
+
+                const removePortfolioImage = (index) => {
+                    portfolioForm.value.images.splice(index, 1);
+                };
+
+                const updateBackgroundStyles = () => {};
+
+                const draggedIndex = ref(null);
+
+                const handleDragStart = (index) => {
+                    draggedIndex.value = index;
+                    event.target.classList.add('dragging');
+                };
+
+                const handleDragOver = (index) => {
+                    event.preventDefault();
+                    event.dataTransfer.dropEffect = 'move';
+                };
+
+                const handleDrop = (index) => {
+                    event.preventDefault();
+                    if (draggedIndex.value !== null && draggedIndex.value !== index) {
+                        const item = profileFieldsOrder.value.splice(draggedIndex.value, 1)[0];
+                        profileFieldsOrder.value.splice(index, 0, item);
+                    }
+                };
+
+                const handleDragEnd = (event) => {
+                    event.target.classList.remove('dragging');
+                    draggedIndex.value = null;
+                };
+
+                const formatText = (type, command) => {
+                    let editor;
+                    if (type === 'portfolio') {
+                        editor = portfolioDescriptionEditor.value;
+                    } else if (type === 'experience') {
+                        editor = experienceDescriptionEditor.value;
+                    }
+                    
+                    if (editor) {
+                        document.execCommand(command, false, null);
+                        editor.focus();
+                    }
+                };
+
+                const deleteTag = (tag) => {
+                    if (confirm(`确定要删除标签"${tag}"吗？`)) {
+                        customTags.value = customTags.value.filter(t => t !== tag);
+                        if (currentFilter.value === tag) {
+                            currentFilter.value = 'all';
+                        }
+                    }
+                };
+
+                const addTag = () => {
+                    if (newTag.value.trim() && !customTags.value.includes(newTag.value.trim())) {
+                        customTags.value.push(newTag.value.trim());
+                        newTag.value = '';
+                    }
+                };
+
+                const deleteCustomTag = (tag) => {
+                    customTags.value = customTags.value.filter(t => t !== tag);
+                };
+
+                const openAddPortfolioModal = () => {
+                    portfolioModalMode.value = 'add';
+                    portfolioForm.value = {
+                        id: null,
+                        title: '',
+                        category: '',
+                        description: '',
+                        images: [],
+                        tags: [],
+                        tagsString: ''
+                    };
+                    showPortfolioModal.value = true;
+                };
+
+                const editPortfolio = (id) => {
+                    const item = portfolios.value.find(p => p.id === id);
+                    if (item) {
+                        portfolioModalMode.value = 'edit';
+                        portfolioForm.value = {
+                            id: item.id,
+                            title: item.title,
+                            category: item.category,
+                            description: item.description,
+                            images: [...item.images],
+                            tags: [...item.tags],
+                            tagsString: item.tags.join(', ')
+                        };
+                        showPortfolioModal.value = true;
+                    }
+                };
+
+                const savePortfolio = () => {
+                    const tags = portfolioForm.value.tagsString
+                        .split(',')
+                        .map(tag => tag.trim())
+                        .filter(tag => tag);
+
+                    if (portfolioModalMode.value === 'add') {
+                        const newId = Math.max(...portfolios.value.map(p => p.id), 0) + 1;
+                        portfolios.value.push({
+                            id: newId,
+                            title: portfolioForm.value.title,
+                            category: portfolioForm.value.category,
+                            description: portfolioForm.value.description,
+                            images: portfolioForm.value.images,
+                            tags: tags
+                        });
+                    } else {
+                        const index = portfolios.value.findIndex(p => p.id === portfolioForm.value.id);
+                        if (index !== -1) {
+                            portfolios.value[index] = {
+                                id: portfolioForm.value.id,
+                                title: portfolioForm.value.title,
+                                category: portfolioForm.value.category,
+                                description: portfolioForm.value.description,
+                                images: portfolioForm.value.images,
+                                tags: tags
+                            };
+                        }
+                    }
+                    closePortfolioModal();
+                };
+
+                const closePortfolioModal = () => {
+                    showPortfolioModal.value = false;
+                    portfolioForm.value = {
+                        id: null,
+                        title: '',
+                        category: '',
+                        description: '',
+                        images: [],
+                        tags: [],
+                        tagsString: ''
+                    };
+                };
+
+                const deletePortfolio = (id) => {
+                    if (confirm('确定要删除这个作品吗？')) {
+                        portfolios.value = portfolios.value.filter(item => item.id !== id);
+                    }
+                };
+
+                const openAddExperienceModal = (type) => {
+                    experienceModalMode.value = 'add';
+                    experienceForm.value = {
+                        id: null,
+                        type: type || 'internship',
+                        title: '',
+                        company: '',
+                        date: '',
+                        description: ''
+                    };
+                    showExperienceModal.value = true;
+                };
+
+                const editExperience = (id) => {
+                    const item = experiences.value.find(e => e.id === id);
+                    if (item) {
+                        experienceModalMode.value = 'edit';
+                        experienceForm.value = {
+                            id: item.id,
+                            type: item.type,
+                            title: item.title,
+                            company: item.company,
+                            date: item.date,
+                            description: item.description
+                        };
+                        showExperienceModal.value = true;
+                    }
+                };
+
+                const saveExperience = () => {
+                    if (experienceModalMode.value === 'add') {
+                        const newId = Math.max(...experiences.value.map(e => e.id), 0) + 1;
+                        experiences.value.push({
+                            id: newId,
+                            type: experienceForm.value.type,
+                            title: experienceForm.value.title,
+                            company: experienceForm.value.company,
+                            date: experienceForm.value.date,
+                            description: experienceForm.value.description
+                        });
+                    } else {
+                        const index = experiences.value.findIndex(e => e.id === experienceForm.value.id);
+                        if (index !== -1) {
+                            experiences.value[index] = {
+                                id: experienceForm.value.id,
+                                type: experienceForm.value.type,
+                                title: experienceForm.value.title,
+                                company: experienceForm.value.company,
+                                date: experienceForm.value.date,
+                                description: experienceForm.value.description
+                            };
+                        }
+                    }
+                    closeExperienceModal();
+                };
+
+                const closeExperienceModal = () => {
+                    showExperienceModal.value = false;
+                    experienceForm.value = {
+                        id: null,
+                        type: 'internship',
+                        title: '',
+                        company: '',
+                        date: '',
+                        description: ''
+                    };
+                };
+
+                const deleteExperience = (id) => {
+                    if (confirm('确定要删除这个经历吗？')) {
+                        experiences.value = experiences.value.filter(item => item.id !== id);
+                    }
+                };
+
+                const openAddSkillModal = () => {
+                    skillModalMode.value = 'add';
+                    skillForm.value = {
+                        id: null,
+                        name: '',
+                        level: 80,
+                        icon: ''
+                    };
+                    showSkillModal.value = true;
+                };
+
+                const editSkill = (id) => {
+                    const item = personalSkills.value.find(s => s.id === id);
+                    if (item) {
+                        skillModalMode.value = 'edit';
+                        skillForm.value = {
+                            id: item.id,
+                            name: item.name,
+                            level: item.level,
+                            icon: item.icon
+                        };
+                        showSkillModal.value = true;
+                    }
+                };
+
+                const saveSkill = () => {
+                    if (skillModalMode.value === 'add') {
+                        const newId = Math.max(...personalSkills.value.map(s => s.id), 0) + 1;
+                        personalSkills.value.push({
+                            id: newId,
+                            name: skillForm.value.name,
+                            level: parseInt(skillForm.value.level),
+                            icon: skillForm.value.icon
+                        });
+                    } else {
+                        const index = personalSkills.value.findIndex(s => s.id === skillForm.value.id);
+                        if (index !== -1) {
+                            personalSkills.value[index] = {
+                                id: skillForm.value.id,
+                                name: skillForm.value.name,
+                                level: parseInt(skillForm.value.level),
+                                icon: skillForm.value.icon
+                            };
+                        }
+                    }
+                    closeSkillModal();
+                };
+
+                const closeSkillModal = () => {
+                    showSkillModal.value = false;
+                    skillForm.value = {
+                        id: null,
+                        name: '',
+                        level: 80,
+                        icon: ''
+                    };
+                };
+
+                const deleteSkill = (id) => {
+                    if (confirm('确定要删除这个技能吗？')) {
+                        personalSkills.value = personalSkills.value.filter(item => item.id !== id);
+                    }
+                };
+
+                onMounted(() => {
+                    window.addEventListener('scroll', () => {
+                        const navbar = document.getElementById('navbar');
+                        if (window.scrollY > 50) {
+                            navbar.classList.add('scrolled');
+                        } else {
+                            navbar.classList.remove('scrolled');
+                        }
+                    });
+
+                    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                        anchor.addEventListener('click', function (e) {
+                            e.preventDefault();
+                            const target = document.querySelector(this.getAttribute('href'));
+                            if (target) {
+                                target.scrollIntoView({ behavior: 'smooth' });
+                            }
+                        });
+                    });
+
+                    document.addEventListener('keydown', (e) => {
+                        if (showPortfolioViewer.value && viewerMode.value === 'single') {
+                            if (e.key === 'ArrowLeft') {
+                                prevImage();
+                            } else if (e.key === 'ArrowRight') {
+                                nextImage();
+                            } else if (e.key === 'Escape') {
+                                closePortfolioViewer();
+                            }
+                        }
+                    });
+                });
+
+                return {
+                    portfolioDescriptionEditor,
+                    experienceDescriptionEditor,
+                    showSettingsPanel,
+                    showLoginModal,
+                    showPortfolioViewer,
+                    showPortfolioModal,
+                    showExperienceModal,
+                    showSkillModal,
+                    selectedPortfolio,
+                    currentFilter,
+                    viewerMode,
+                    currentImageIndex,
+                    isAdmin,
+                    form,
+                    loginForm,
+                    newTag,
+                    portfolioModalMode,
+                    experienceModalMode,
+                    skillModalMode,
+                    portfolioForm,
+                    experienceForm,
+                    skillForm,
+                    profile,
+                    profileFieldsOrder,
+                    experiences,
+                    personalSkills,
+                    portfolios,
+                    customTags,
+                    settings,
+                    allTags,
+                    internshipExperiences,
+                    campusExperiences,
+                    filteredPortfolios,
+                    heroBackgroundStyle,
+                    aboutBackgroundStyle,
+                    experienceBackgroundStyle,
+                    skillsBackgroundStyle,
+                    portfolioBackgroundStyle,
+                    contactBackgroundStyle,
+                    toggleSettingsPanel,
+                    openLoginModal,
+                    closeLoginModal,
+                    handleLogin,
+                    logout,
+                    openPortfolioViewer,
+                    closePortfolioViewer,
+                    prevImage,
+                    nextImage,
+                    handleBackgroundUpload,
+                    handleProfileImageUpload,
+                    handlePortfolioImageUpload,
+                    removePortfolioImage,
+                    updateBackgroundStyles,
+                    handleDragStart,
+                    handleDragOver,
+                    handleDrop,
+                    handleDragEnd,
+                    formatText,
+                    deleteTag,
+                    addTag,
+                    deleteCustomTag,
+                    openAddPortfolioModal,
+                    editPortfolio,
+                    savePortfolio,
+                    closePortfolioModal,
+                    deletePortfolio,
+                    openAddExperienceModal,
+                    editExperience,
+                    saveExperience,
+                    closeExperienceModal,
+                    deleteExperience,
+                    openAddSkillModal,
+                    editSkill,
+                    saveSkill,
+                    closeSkillModal,
+                    deleteSkill
+                };
+            }
+        }).mount('body');
+    </script>
+</body>
+</html>
